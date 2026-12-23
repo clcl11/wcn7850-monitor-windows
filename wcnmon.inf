@@ -1,0 +1,60 @@
+;
+; wcnmon.inf - Qualcomm WCN7850 / FastConnect 7800 A2 thin-kernel proxy driver
+;
+; Binds to the onboard WiFi device and exposes BAR0 / PCI config / DMA / MSI
+; to the user-mode monitor stack via \\.\WcnMon.
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318}
+Provider    = %ManufacturerName%
+DriverVer   = 12/15/2026,2.0.0.5
+CatalogFile = wcnmon.cat
+
+[DestinationDirs]
+DefaultDestDir = 12
+
+[SourceDisksNames]
+1 = %DiskName%
+
+[SourceDisksFiles]
+wcnmon.sys = 1
+
+[Manufacturer]
+%ManufacturerName% = Standard,NTamd64
+
+[Standard.NTamd64]
+; Generic Qualcomm WCN7850 / FastConnect 7800 (VEN_17CB & DEV_1107)
+%DeviceDesc% = WcnMon_Install, PCI\VEN_17CB&DEV_1107
+
+[WcnMon_Install]
+CopyFiles = WcnMon_Files
+
+[WcnMon_Install.HW]
+AddReg = WcnMon_MSI_AddReg
+
+[WcnMon_MSI_AddReg]
+HKR, "Interrupt Management",, 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties",, 0x00000010
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MSISupported, 0x00010001, 1
+HKR, "Interrupt Management\MessageSignaledInterruptProperties", MessageNumberLimit, 0x00010001, 16
+
+[WcnMon_Install.Services]
+AddService = wcnmon, 0x00000002, WcnMon_Service_Inst
+
+[WcnMon_Files]
+wcnmon.sys
+
+[WcnMon_Service_Inst]
+DisplayName    = %DeviceDesc%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %12%\wcnmon.sys
+
+[Strings]
+ManufacturerName = "WCNMON Project"
+DiskName         = "WCNMON Driver Install Disk"
+DeviceDesc       = "Qualcomm WCN7850 Monitor Mode Driver (A2 Proxy)"
