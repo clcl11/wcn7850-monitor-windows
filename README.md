@@ -60,3 +60,9 @@ Switching to wcnmon disconnects Wi-Fi. The capture wrapper attempts a hot switch
 Thanks to [Linux ath12k](https://github.com/torvalds/linux/tree/master/drivers/net/wireless/ath/ath12k) and [OpenBSD qwz](https://github.com/openbsd/src/blob/master/sys/dev/pci/if_qwz_pci.c) for reference implementations and hardware definitions. Original project code is released under [BSD-3-Clause](LICENSE). Upstream works retain their respective notices and terms.
 
 感谢 Linux ath12k 和 OpenBSD qwz 提供硬件定义与实现参考。项目原创代码采用 BSD-3-Clause，上游代码及固件保留各自的许可要求。
+
+## Development note / 开发说明
+
+This project was developed with AI-assisted coding and iteratively tested and verified on real Qualcomm WCN7850 hardware under Windows 11 x64.
+
+本项目在 AI 辅助编码下完成，并在 Windows 11 x64 真实高通 WCN7850 硬件上经过反复实机测试与验证。
